@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossagraff 3D Interactive Wall</title>
+  <script type="module" crossorigin src="/GlosaGraff/assets/muro-mqIW18C7.js"></script>
+  <link rel="modulepreload" crossorigin href="/GlosaGraff/assets/style-5Az4GUr9.js">
+  <link rel="modulepreload" crossorigin href="/GlosaGraff/assets/firebase-C4ufZ_c8.js">
+  <link rel="modulepreload" crossorigin href="/GlosaGraff/assets/Particles-DUgEN_uR.js">
+  <link rel="stylesheet" crossorigin href="/GlosaGraff/assets/style-BAVWPc21.css">
+</head>
+<body>
+    <canvas class="webgl"></canvas>
+
+    
+
+    <!-- Botón Izquierdo: Proyecto -->
+    <button id="navLeft" class="cyber-btn nav-btn-left">
+        <img src="./icons/rodillo_pintar.svg" alt="Proyecto" class="btn-icon">
+        <span class="txt-long">PROYECTO</span>
+    </button>
+
+<!-- Botón Derecho: Aportar -->
+    <button id="navRight" class="cyber-btn nav-btn-right">
+        <img src="./icons/lata_pintura.svg" alt="Aportar" class="btn-icon">
+        <span class="txt-long">APORTAR</span>
+    </button>
+    
+    <div id="sidebarLeft" class="sidebar sidebar-left">
+    <button class="close-sidebar" id="closeLeft">&times;</button>
+    <h2>GLOSAGRAFF</h2>
+    
+    <div class="sidebar-content">
+        <p><strong>Glosario de graffiti, arte urbano y parlache.</strong> Plataforma de narrativa hipertextual, creación colaborativa, arte generativo y convergencias.</p>
+        
+        <p>Navega el muro libremente. Haz clic en las palabras flotantes para leer resignificados, reaccionar o redefinir. Aporta tus propios términos para habitar la calle: nuestro universo.</p>
+
+        <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+
+        <h3>Equipo</h3>
+        <p>
+            <strong>Investigación creación:</strong> Víctor Hugo Jiménez Durango<br>
+            <strong>Arquitectura e interacción:</strong> Yhara Santacruz Cuartas y Víctor Hugo Jiménez Durango<br>
+            <strong>Programación web:</strong> Cristian Esteban Jiménez Durango
+        </p>
+
+        <h3>Asesores</h3>
+        <p>Mauricio Vásquez Arias, Catalina Hoyos Ortega, Ana Tangarife Patiño, Paula Andrea Barreiro Posada, Ana María López Carmona.</p>
+
+        <h3>Contacto</h3>
+        <p>
+            <a href="mailto:victorh.jimenez@udea.edu.co" style="color: #ffee00; text-decoration: none;">victorh.jimenez@udea.edu.co</a><br>
+            <a href="mailto:3barbas@gmail.com" style="color: #ffee00; text-decoration: none;">3barbas@gmail.com</a>
+        </p>
+
+        <h3>Referencias e Inspiración</h3>
+        <p>Agradecimientos a: 
+           <a href=" https://4rios.co/elnaya/flujo/" target="_blank" style="color: #ffee00;"> 4ríos / Flujo de la memoria</a>, 
+           <a href=" https://recursos.edu.xunta.gal/es/recurso/artegrafia-dicionario-ortografico" target="_blank" style="color: #ffee00;">Artegrafía</a>,
+            <a href=" https://freespeech.gubrica.com" target="_blank" style="color: #ffee00;">Free speech</a>,
+             <a href=" https://www.hazlotumismx.com/diccionario/" target="_blank" style="color: #ffee00;">Hazlo Tú Mismx</a>,
+              <a href="https://pretext-breaker.netlify.app" target="_blank" style="color: #ffee00;">Pretext breaker</a>, 
+              <a href="https://somnai-dreams.github.io/pretext-demos/fluid-smoke.html" target="_blank" style="color: #ffee00;">Pretext fluid smoke</a>
+              y
+               <a href="https://textjar.app" target="_blank" style="color: #ffee00;">TextJar</a>.
+        </p>
+
+        <p class="sidebar-meta">
+            Este sitio hace parte de los resultados de la investigación creación doctoral <em>“Bloques de poder. El graffiti como narrativa y documento”</em>, apoyada por la pasantía del proyecto “Laboratorio indisciplinar de experimentación”.<br><br>
+            <strong>Doctorado en Comunicaciones y Narrativas.</strong><br>
+            Facultad de Comunicaciones y Filología, Universidad de Antioquia.<br>
+            Medellín, 2026.
+        </p>
+    </div>
+</div>
+
+    <div id="sidebarRight" class="sidebar sidebar-right">
+        <button class="close-sidebar" id="closeRight">&times;</button>
+        <h2>Nuevo aporte</h2>
+        <form id="graffitiForm" class="stacked-form">
+            <div class="input-group">
+                <input type="text" id="inputPalabra" placeholder="Palabra" required autocomplete="off"
+                       oninvalid="this.setCustomValidity('Por favor, completa este campo.')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+            <div class="input-group">
+                <textarea id="inputSignificado" placeholder="Tu significado / Contexto" required rows="4"
+                          oninvalid="this.setCustomValidity('Por favor, escribe un significado.')"
+                          oninput="this.setCustomValidity('')"></textarea>
+            </div>
+            <div class="input-group split-row">
+                <input type="text" id="inputAno" placeholder="Año" required autocomplete="off"
+                       oninvalid="this.setCustomValidity('Falta el año.')"
+                       oninput="this.setCustomValidity('')">
+                       
+                <input type="text" id="inputBarrio" placeholder="Barrio" required autocomplete="off"
+                       oninvalid="this.setCustomValidity('Falta el barrio.')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+            <span class="motto">* Escribe como se habla</span>
+            <button type="submit" id="btnAportar" class="submit-btn">Lanzar al espacio</button>
+        </form>
+    </div>
+
+    <!-- THE MEANING MODAL -->
+<div id="meaningModal" class="hidden-modal">
+    <button class="close-btn" id="closeMeaningModal">X</button>
+    <h2 id="modalWord">PALABRA</h2>
+    <p id="modalMeaning">Significado original...</p>
+    
+    <!-- 🌟 1. Container where new definitions will appear 🌟 -->
+    <div id="subDefinitionsContainer"></div>
+
+    <div class="modal-meta">
+        <span id="modalYear">2026</span> | <span id="modalLocation">Prado Centro</span>
+    </div>
+    
+    <div class="modal-actions">
+    <!-- Botón de Like con tu icono personalizado -->
+    <button id="likeWordBtn" class="like-btn">
+        <img src="./icons/me_gusta.svg" alt="Me gusta" class="modal-icon">
+    </button>
+    
+    <!-- Botón de Editar con tu icono personalizado -->
+    <button id="editWordBtn" class="edit-btn">
+        <img src="./icons/cuaderno_escritura.svg" alt="Aportar" class="modal-icon">
+    </button>
+</div>
+</div>
+    
+    
+
+<!-- Footer Inferior -->
+<div class="portal-footer">
+    <a href="gravity.html" class="cyber-btn btn-red">
+        <img src="./icons/mira_apuntar.svg" alt="Nos Están Matando" class="btn-icon">
+        <span class="txt-long">NOS ESTÁN MATANDO</span>
+    </a>
+    <a href="elmuro.html" class="cyber-btn btn-white">
+        <img src="./icons/muro.svg" alt="GlosaGraff" class="btn-icon">
+        <span class="txt-long">GLOSAGRAFF</span>
+    </a>
+    <a href="el-arte.html" class="cyber-btn btn-yellow">
+        <img src="./icons/mascara_gas.svg" alt="El Arte No Se Calla" class="btn-icon">
+        <span class="txt-long">EL ARTE NO SE CALLA</span>
+    </a>
+</div>
+
+<!-- THE NEW EDIT MODAL -->
+<div id="editModal" class="hidden-modal">
+    <h3>Aportar nueva definición</h3>
+    <textarea id="inputNewDef" placeholder="Escribe tu contexto adicional..." required></textarea>
+    
+    <!-- 🌟 NEW: Inputs for Year and Neighborhood 🌟 -->
+    <div class="split-row">
+        <input type="text" id="inputNewAno" placeholder="Año (ej. 2026)" required>
+        <input type="text" id="inputNewBarrio" placeholder="Barrio" required>
+    </div>
+
+    <div class="edit-modal-actions">
+        <button id="submitNewDef" class="submit-btn">Guardar aporte</button>
+        <button id="closeEditModal" class="close-btn">Cancelar</button>
+    </div>
+</div>
+
+    <script>
+        // Automatically highlight the current page 
+        const currentPage = window.location.pathname.split("/").pop() || "index.html"; // Defaults to index.html if blank
+        
+        document.querySelectorAll('.portal-footer a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

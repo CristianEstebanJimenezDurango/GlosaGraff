@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte No Se Calla</title>
+  <script type="module" crossorigin src="/GlosaGraff/assets/elarte-oY9gcrNa.js"></script>
+  <link rel="modulepreload" crossorigin href="/GlosaGraff/assets/style-5Az4GUr9.js">
+  <link rel="modulepreload" crossorigin href="/GlosaGraff/assets/firebase-C4ufZ_c8.js">
+  <link rel="stylesheet" crossorigin href="/GlosaGraff/assets/style-BAVWPc21.css">
+</head>
+<body>
+    <div id="art"></div>
+
+    <canvas id="wordOverlay" style="position: absolute; top: 0; left: 0; pointer-events: none;"></canvas>
+   
+        <!-- THE MEANING MODAL -->
+<div id="meaningModal" class="hidden-modal">
+    <button class="close-btn" id="closeMeaningModal">X</button>
+    <h2 id="modalWord">PALABRA</h2>
+    <p id="modalMeaning">Significado original...</p>
+    
+    <!-- 🌟 1. Container where new definitions will appear 🌟 -->
+    <div id="subDefinitionsContainer"></div>
+
+    <div class="modal-meta">
+        <span id="modalYear">2026</span> | <span id="modalLocation">Prado Centro</span>
+    </div>
+    
+   <div class="modal-actions">
+    <!-- Botón de Like con tu icono personalizado -->
+    <button id="likeWordBtn" class="like-btn">
+        <img src="./icons/me_gusta.svg" alt="Me gusta" class="modal-icon">
+    </button>
+    
+    <!-- Botón de Editar con tu icono personalizado -->
+    <button id="editWordBtn" class="edit-btn">
+        <img src="./icons/cuaderno_escritura.svg" alt="Aportar" class="modal-icon">
+    </button>
+</div>
+</div>
+
+
+<!-- Footer Inferior -->
+<div class="portal-footer">
+    <a href="gravity.html" class="cyber-btn btn-red">
+        <img src="./icons/mira_apuntar.svg" alt="Nos Están Matando" class="btn-icon">
+        <span class="txt-long">NOS ESTÁN MATANDO</span>
+    </a>
+    <a href="elmuro.html" class="cyber-btn btn-white">
+        <img src="./icons/muro.svg" alt="GlosaGraff" class="btn-icon">
+        <span class="txt-long">GLOSAGRAFF</span>
+    </a>
+    <a href="el-arte.html" class="cyber-btn btn-yellow">
+        <img src="./icons/mascara_gas.svg" alt="El Arte No Se Calla" class="btn-icon">
+        <span class="txt-long">EL ARTE NO SE CALLA</span>
+    </a>
+</div>
+
+<!-- THE NEW EDIT MODAL -->
+<div id="editModal" class="hidden-modal">
+    <h3>Aportar nueva definición</h3>
+    <textarea id="inputNewDef" placeholder="Escribe tu contexto adicional..." required></textarea>
+    
+    <!-- 🌟 NEW: Inputs for Year and Neighborhood 🌟 -->
+    <div class="split-row">
+        <input type="text" id="inputNewAno" placeholder="Año (ej. 2026)" required>
+        <input type="text" id="inputNewBarrio" placeholder="Barrio" required>
+    </div>
+
+    <div class="edit-modal-actions">
+        <button id="submitNewDef" class="submit-btn">Guardar aporte</button>
+        <button id="closeEditModal" class="close-btn">Cancelar</button>
+    </div>
+</div>
+
+ <script>
+        // Automatically highlight the current page 
+        const currentPage = window.location.pathname.split("/").pop() || "el-arte.html"; // Defaults to index.html if blank
+        
+        document.querySelectorAll('.portal-footer a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    </script>
+    
+</body>
+</html>
